@@ -2,4 +2,4 @@
 
 set -eu
 
-rg --files | rg $1
+rg --hidden -i $1 ${*:2}
