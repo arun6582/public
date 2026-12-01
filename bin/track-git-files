@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# .gitignore is supposed to be respectd and must not be uploaded
+# .gitignore could be ignoring very large files / folder
+# you don't want to be uploading large unnecessary stuff into git
+
 # set -x
 
 msg=$1
@@ -40,17 +44,6 @@ for file in $files; do
 done
 final_folder_path=$untracked/$sub_folder/
 mkdir -p $final_folder_path
-
-# adding to git folder
-# max-size
-# This tells rsync to avoid transferring any file that is larger than the specified SIZE. The SIZE value can be suffixed with a string to indicate
-# a size multiplier, and may be a fractional value (e.g. "--max-size=1.5m").
-
-# The suffixes are as follows: "K" (or "KiB") is a kibibyte (1024), "M" (or "MiB") is a mebibyte (1024*1024), and "G" (or "GiB") is a gibibyte
-# (1024*1024*1024).  If you want the multiplier to be 1000 instead of 1024, use "KB", "MB", or "GB".  (Note: lower-case is also accepted for all
-# values.) Finally, if the suffix ends in either "+1" or "-1", the value will be offset by one byte in the indicated direction.
-
-# Examples: --max-size=1.5mb-1 is 1499999 bytes, and --max-size=2g+1 is 2147483649 bytes.
 
 rsync -az --delete --filter 'protect .git**' \
 	--exclude *.log \

@@ -10,4 +10,3 @@ set -e
 
 pretty-msg "git commit"
 git commit "$@"
-# notify 'Super Commit' "$*"

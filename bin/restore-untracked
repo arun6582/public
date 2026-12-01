@@ -2,15 +2,10 @@
 
 set -e
 
-branch=
 commit=
 
-while getopts "b:c:" opt; do
+while getopts "c:" opt; do
 	case $opt in
-	b)
-		branch=$OPTARG
-		echo "b: $branch"
-		;;
 	c)
 		commit=$OPTARG
 		echo "c: $commit"
@@ -34,4 +29,4 @@ if [[ ! -z "$commit" ]]; then
 	git co $commit
 fi
 rsync --exclude='.git**' -az "$untracked/$checkout_branch/" "$git_dir/"
-pretty-msg "finished restoring $checkout_branch"
+echo "Finished restoring $checkout_branch"

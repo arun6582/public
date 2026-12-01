@@ -4,5 +4,9 @@ set -u
 
 target_folder=$1
 file_pattern=$2
+rest="${@:3}"
 
-ls $target_folder | grep $file_pattern | xargs -I {} echo $target_folder/{} | xargs tail -f
+ls $target_folder |
+	grep $file_pattern |
+	xargs -I {} echo $target_folder/{} |
+	xargs tail -f $rest

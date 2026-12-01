@@ -6,7 +6,6 @@
 # replace occurences inside file
 # find-and-replace freeze_card.svg freeze-card.svg
 
-
 set -ux
 
 find_str=$1
@@ -15,7 +14,7 @@ replace_str=$2
 set +u
 
 if [[ ! $3 == '-g' ]]; then
-	for file in $(ag $find_str -lu); do
+	for file in $(rg $find_str -l); do
 		pretty-msg "REPLACING in $file" --no-capitalize
 		gsed -i -E "s/$find_str/$replace_str/g" $file
 	done

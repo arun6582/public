@@ -10,6 +10,5 @@ if [[ $cap == '--no-capitalize' || $cap == '--no-cap' ]]; then
 else
 	y=${msg^^}
 	printf '%s\n' "$y"
-	# figlet "$msg"
 fi
 printf '%*s\n' "${COLUMNS:-$(tput cols)}" '' | tr ' ' -

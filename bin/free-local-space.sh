@@ -7,8 +7,8 @@ SNAP_FOLDER=$1
 logmsg "*********free local space start"
 
 if [[ ! -z $SNAP_FOLDER ]]; then
-  logmsg 'cleaning snaps folder'
-  find $SNAP_FOLDER -maxdepth 1 -mtime +60 | xargs -I {} rm -rf "{}"
+	logmsg 'cleaning snaps folder'
+	find $SNAP_FOLDER -maxdepth 1 -mtime +60 | xargs -I {} rm -rf "{}"
 fi
 
 # free docker files
@@ -24,4 +24,3 @@ rm -rf ~/.npm/_cacache/tmp/*
 nix-collect-garbage
 
 logmsg "*********free local space finished"
-# notify 'Local space freed'
