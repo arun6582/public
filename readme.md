@@ -1,26 +1,22 @@
 # python cpu test
 
-`curl -sL https://tinyurl.com/python-cpu-test | bash -s`
+`curl -sL https://raw.githubusercontent.com/arun6582/public/refs/heads/master/cpu-benchmark/cpu-test | bash -s`
 
 # gcc cpu test
 
-`curl -sL https://tinyurl.com/gcc-cpu-test | bash -s`
+`curl -sL https://raw.githubusercontent.com/arun6582/public/refs/heads/master/cpu-benchmark/cpu-test-3 | bash -s`
 
 # disk test
 
-`curl -sL https://tinyurl.com/disk-test | sudo bash -`
-
-# run all
-
-`curl -sL https://tinyurl.com/all-tests-1 | sudo bash -`
+`curl -sL https://raw.githubusercontent.com/arun6582/public/refs/heads/master/disk-benchmark/disk-test | sudo bash -`
 
 # download terminal helpers
 
-`curl -sL https://tinyurl.com/terminal-helpers | bash -s -- [target bin parent folder]`
+`curl -sL https://raw.githubusercontent.com/arun6582/public/refs/heads/master/download-helper | bash -s -- [target bin parent folder]`
 
 # download inputrc
 
-`wget https://tinyurl.com/inputrc-1`
+`wget https://raw.githubusercontent.com/arun6582/public/refs/heads/master/.inputrc`
 
 # setup keyboard
 
